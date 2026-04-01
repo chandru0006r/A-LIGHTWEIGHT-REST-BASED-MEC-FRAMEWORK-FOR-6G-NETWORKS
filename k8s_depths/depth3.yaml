@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mec-depth3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mec-depth3
+  template:
+    metadata:
+      labels:
+        app: mec-depth3
+    spec:
+      containers:
+      - name: mec-depth3
+        image: k8s-baseline-mec:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mec-depth3-svc
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: mec-depth3

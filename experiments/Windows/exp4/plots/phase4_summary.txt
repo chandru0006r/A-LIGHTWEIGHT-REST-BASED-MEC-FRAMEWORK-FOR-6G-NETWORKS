@@ -1,0 +1,26 @@
+============================================================
+  PHASE 4 STATISTICAL HARDENING SUMMARY
+============================================================
+  Run ID       : exp4
+  OS           : Windows
+  Depths       : [1, 2, 3, 4]
+  Generated    : 2026-04-01T21:58:34.306736
+
+  -- NORMALITY --
+    d=1: p=0.0000e+00  Non-Normal
+    d=2: p=5.9277e-37  Non-Normal
+    d=3: p=3.9425e-36  Non-Normal
+    d=4: p=2.0216e-19  Non-Normal
+
+  -- REGRESSION --
+    Slope      : 1.088780 ms/depth
+    Intercept  : 10.183901 ms
+    R-Squared  : 0.101021
+    p-value    : 6.8216e-01
+
+  -- RATIO HARDENING (d=1 vs d=4) --
+    Welch p    : 1.4054e-11
+    Cohen's d  : 0.4333
+    Ratio      : 1.24x
+    95% CI     : [1.16x, 1.32x]
+============================================================

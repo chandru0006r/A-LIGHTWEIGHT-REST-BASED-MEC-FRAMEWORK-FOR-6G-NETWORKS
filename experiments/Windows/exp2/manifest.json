@@ -1,0 +1,12 @@
+{
+  "run_id": "exp2",
+  "os": "Windows",
+  "created_at": "2026-03-31T20:07:24.497854",
+  "last_updated": "2026-03-31T20:07:43.990085",
+  "depths_completed": [
+    1
+  ],
+  "sample_counts": {
+    "1": 500
+  }
+}

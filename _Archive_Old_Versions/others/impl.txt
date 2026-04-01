@@ -1,0 +1,93 @@
+Prototype Implementation Guide for Lightweight REST-First MEC Framework
+Purpose of This Document
+This document serves as a clear, implementation-ready guide for building the prototype of the Lightweight REST-First MEC Architecture described in the research paper. It is intended for academic, experimental, and benchmarking purposes and avoids production-level complexity.
+Overall Implementation Philosophy
+- Keep the system minimal and deterministic
+- Avoid orchestration frameworks (Kubernetes, Docker Swarm)
+- Prefer simplicity over scalability
+- One edge node, one control entity
+- REST-first interaction only
+System Components
+1. REST API Layer
+2. Lightweight MEC Manager
+3. Service Execution Environment
+4. Monitoring & Measurement Module
+REST API Layer
+Inputs:
+- HTTP requests from client applications
+- Service metadata (name, type, execution command)
+
+Outputs:
+- HTTP responses
+- Service execution results
+
+Responsibilities:
+- Accept service registration requests
+- Forward invocation requests to MEC Manager
+- Return execution output to client
+Lightweight MEC Manager
+Inputs:
+- Parsed REST requests
+
+Outputs:
+- Execution triggers
+- Service status
+
+Responsibilities:
+- Maintain in-memory service registry
+- Map service name to execution command
+- Start/stop service processes
+- No scheduling or scaling logic
+Service Execution Environment
+Inputs:
+- Execution command from MEC Manager
+
+Outputs:
+- Service execution output
+
+Execution Model:
+- Local OS process execution or minimal containers
+- One service = one process
+- Short-lived execution preferred
+Monitoring & Measurement Module
+Metrics Collected:
+- End-to-end latency
+- Service instantiation time
+- CPU usage
+- Memory usage
+
+Monitoring Rules:
+- Passive measurement only
+- Must not block execution path
+Typical Request Flow
+1. Client sends REST request
+2. REST API validates request
+3. MEC Manager resolves service
+4. Service executed locally
+5. Output returned to client
+Inputs and Outputs Summary
+Inputs:
+- HTTP requests
+- Service metadata
+
+Outputs:
+- HTTP responses
+- Execution logs
+- Performance metrics
+Do’s
+- Keep all state in memory
+- Use synchronous execution
+- Measure latency at entry and exit
+- Use same hardware for baseline comparison
+Don’ts
+- Do not use Kubernetes or NFV
+- Do not introduce async message brokers
+- Do not auto-scale services
+- Do not claim production readiness
+Experimental Readiness Checklist
+- Single-node deployment
+- Repeatable execution
+- Deterministic behavior
+- Clean logs and metrics
+Notes for Paper Alignment
+This implementation guide aligns strictly with the architectural assumptions made in Section V of the paper. Any deviation (e.g., orchestration, scaling, security layers) must be explicitly stated as future work.
