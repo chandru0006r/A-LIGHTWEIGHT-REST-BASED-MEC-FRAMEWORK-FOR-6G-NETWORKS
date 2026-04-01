@@ -1,8 +1,0 @@
-Metric,Value
-Timestamp,2026-03-31T09:38:13.595235
-E2E_Mean_ms,54.591564
-Tctrl_Mean_ms,10.495581
-Tctrl_P99_ms,31.505525
-Tctrl_Std_ms,7.456721
-Texec_Mean_ms,44.095983
-Tctrl_Overhead_Pct,19.23
