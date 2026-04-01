@@ -1,0 +1,7 @@
+services:
+  mec-swarm:
+    image: k8s-baseline-mec:v1
+    build: .
+    restart: always
+    ports:
+      - "8001:8000"
